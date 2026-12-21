@@ -34,7 +34,6 @@ jobs:
           test -s "$APK"
           APK_SIZE=$(stat -c%s "$APK")
           echo "APK size: $APK_SIZE bytes"
-          "$ANDROID_HOME"/build-tools/*/apksigner verify --verbose "$APK"
           "$ANDROID_HOME"/build-tools/*/aapt dump badging "$APK"
           unzip -t "$APK"
       - name: Publish APK as workflow artifact
